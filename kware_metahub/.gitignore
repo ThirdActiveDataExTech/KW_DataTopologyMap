@@ -1,0 +1,20 @@
+# 빌드 산출물
+build/
+out/
+bin/
+dist/
+.gradle/
+target/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
+
+# 로컬 비밀·실행 상태
+.env
+.env.*
+!.env.example
+!.env.*.example
+local-secret.properties
+local-data/
