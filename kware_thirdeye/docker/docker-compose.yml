@@ -16,6 +16,11 @@ services:
       - JAVA_OPTS=${JAVA_OPTS:--XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom}
       - DB_USERNAME=${DB_USERNAME:?DB_USERNAME required}
       - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD required}
+      # 응답 속도 관련(서버용 기본값): DB 연결 풀, 템플릿 캐시, 앱 로그 레벨. 로컬 개발 기본값(2·false·DEBUG)보다 높여 둔다
+      - DB_POOL_SIZE=${DB_POOL_SIZE:-10}
+      - SPRING_THYMELEAF_CACHE=${THYMELEAF_CACHE:-true}
+      - LOGGING_LEVEL_KWARE=${LOG_LEVEL_APP:-INFO}
+      - LOGGING_LEVEL_CETUS=${LOG_LEVEL_APP:-INFO}
       - MAIL_HOST=${MAIL_HOST:-smtp.gmail.com}
       - MAIL_PORT=${MAIL_PORT:-587}
       - MAIL_USERNAME=${MAIL_USERNAME:-}
